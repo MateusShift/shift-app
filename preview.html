@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHIFT | Preview responsivo</title>
+    <style>
+      :root {
+        --blue-900: #1b2c43;
+        --orange-600: #e66e09;
+        --bg: #f7f8fa;
+        --white: #ffffff;
+        --gray-200: #e5e7eb;
+        --gray-600: #6b7280;
+        --shadow: 0 16px 36px rgba(27, 44, 67, 0.09);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--blue-900);
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        letter-spacing: 0;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--white);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      p {
+        margin: 5px 0 0;
+        color: var(--gray-600);
+      }
+
+      a {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: var(--radius);
+        background: var(--orange-600);
+        color: var(--white);
+        padding: 0 16px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 430px;
+        gap: 20px;
+        padding: 22px;
+      }
+
+      .frame-panel {
+        min-width: 0;
+      }
+
+      .label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 10px;
+        color: var(--gray-600);
+        font-weight: 800;
+      }
+
+      .label strong {
+        color: var(--blue-900);
+      }
+
+      .desktop-frame,
+      .mobile-frame {
+        overflow: hidden;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .desktop-frame {
+        height: calc(100vh - 136px);
+        min-height: 720px;
+      }
+
+      .mobile-frame {
+        width: 390px;
+        max-width: 100%;
+        height: calc(100vh - 136px);
+        min-height: 720px;
+        margin-left: auto;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--white);
+      }
+
+      @media (max-width: 980px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 18px;
+        }
+
+        main {
+          grid-template-columns: 1fr;
+          padding: 16px;
+        }
+
+        .desktop-frame,
+        .mobile-frame {
+          width: 100%;
+          height: 760px;
+          min-height: 0;
+        }
+
+        .mobile-frame {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>SHIFT | Desktop e mobile</h1>
+        <p>Preview responsivo do app principal.</p>
+      </div>
+      <a href="index.html">Abrir app</a>
+    </header>
+    <main>
+      <section class="frame-panel" aria-label="Preview desktop">
+        <div class="label"><strong>Desktop</strong><span>sidebar lateral</span></div>
+        <div class="desktop-frame">
+          <iframe src="index.html" title="SHIFT desktop"></iframe>
+        </div>
+      </section>
+      <section class="frame-panel" aria-label="Preview mobile">
+        <div class="label"><strong>Mobile</strong><span>navegação inferior</span></div>
+        <div class="mobile-frame">
+          <iframe src="index.html" title="SHIFT mobile"></iframe>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
